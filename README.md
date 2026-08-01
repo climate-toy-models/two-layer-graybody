@@ -14,6 +14,24 @@ heat fluxes.
 The Python version should be checked numerically against the corrected R model
 before changes in presentation or behavior are introduced.
 
+## Test the Python numerical model
+
+The first part of the Python port is the framework-independent calculation in
+`python-shiny/model/rce.py`. From the repository root, run its parity tests with:
+
+```bash
+python3 -m unittest discover -s python-shiny/tests -v
+```
+
+The numerical model requires NumPy. The tests use Python's standard-library
+`unittest` module and do not require a separate testing package.
+
+Install the numerical dependency with:
+
+```bash
+python3 -m pip install -r python-shiny/requirements.txt
+```
+
 ## Run the R/Shiny model
 
 Open `original-R/2layer.Rproj` in RStudio, or start it from an R session with:
