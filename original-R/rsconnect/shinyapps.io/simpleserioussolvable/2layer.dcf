@@ -1,0 +1,13 @@
+name: 2layer
+title: 2layer
+username:
+account: simpleserioussolvable
+server: shinyapps.io
+hostUrl: https://api.shinyapps.io/v1
+appId: 1139175
+bundleId: 4180985
+url: https://simpleserioussolvable.shinyapps.io/2layer/
+when: 1612455256.63404
+asMultiple: FALSE
+asStatic: FALSE
+ignoredFiles: .Rapp.history|.RData

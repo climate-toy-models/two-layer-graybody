@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<!-- saved from url=(0014)about:internet -->
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+
+<title>MODEL DESCRIPTION</title>
+
+<style type="text/css">
+body, td {
+   font-family: sans-serif;
+   background-color: white;
+   font-size: 12px;
+   margin: 8px;
+}
+
+tt, code, pre {
+   font-family: 'DejaVu Sans Mono', 'Droid Sans Mono', 'Lucida Console', Consolas, Monaco, monospace;
+}
+
+h1 { 
+   font-size:2.2em; 
+}
+
+h2 { 
+   font-size:1.8em; 
+}
+
+h3 { 
+   font-size:1.4em; 
+}
+
+h4 { 
+   font-size:1.0em; 
+}
+
+h5 { 
+   font-size:0.9em; 
+}
+
+h6 { 
+   font-size:0.8em; 
+}
+
+a:visited {
+   color: rgb(50%, 0%, 50%);
+}
+
+pre {	
+   margin-top: 0;
+   max-width: 95%;
+   border: 1px solid #ccc;
+   white-space: pre-wrap;
+}
+
+pre code {
+   display: block; padding: 0.5em;
+}
+
+code.r, code.cpp {
+   background-color: #F8F8F8;
+}
+
+table, td, th {
+  border: none;
+}
+
+blockquote {
+   color:#666666;
+   margin:0;
+   padding-left: 1em;
+   border-left: 0.5em #EEE solid;
+}
+
+hr {
+   height: 0px;
+   border-bottom: none;
+   border-top-width: thin;
+   border-top-style: dotted;
+   border-top-color: #999999;
+}
+
+@media print {
+   * { 
+      background: transparent !important; 
+      color: black !important; 
+      filter:none !important; 
+      -ms-filter: none !important; 
+   }
+
+   body { 
+      font-size:12pt; 
+      max-width:100%; 
+   }
+       
+   a, a:visited { 
+      text-decoration: underline; 
+   }
+
+   hr { 
+      visibility: hidden;
+      page-break-before: always;
+   }
+
+   pre, blockquote { 
+      padding-right: 1em; 
+      page-break-inside: avoid; 
+   }
+
+   tr, img { 
+      page-break-inside: avoid; 
+   }
+
+   img { 
+      max-width: 100% !important; 
+   }
+
+   @page :left { 
+      margin: 15mm 20mm 15mm 10mm; 
+   }
+     
+   @page :right { 
+      margin: 15mm 10mm 15mm 20mm; 
+   }
+
+   p, h2, h3 { 
+      orphans: 3; widows: 3; 
+   }
+
+   h2, h3 { 
+      page-break-after: avoid; 
+   }
+}
+
+</style>
+
+
+
+
+
+</head>
+
+<body>
+<h3>MODEL DESCRIPTION</h3>
+
+<p>This is a very simple model of vertical energy transfer and temperatures in the Earth system, intended to be used for teaching and learning about weather and climate.  </p>
+
+<p>There are two layers of atmosphere and a single layer of surface. The atmosphere is
+perfectly transparent to solar radiation, so sunshine warms the surface directly without
+changing the atmosphere. The warm surface then transfers heat to the overlying atmosphere
+both by radiation of (thermal) infrared radiation and by upward convective heat flux.</p>
+
+<p>The user can use the sliders at left to manipulate the absorptivity/emissivity of each 
+atmospheric layer, the amount of convective heat flux transferred at each level, the 
+intensity of solar radiation, and the albedo of the planet. You can read about how the website works by selecting the tab &ldquo;Website Code&rdquo; to the right of this tab in your browser.</p>
+
+<p>The diagram on the right shows the resulting temperature of the surface and each layer of 
+the atmosphere as well as the magnitude of each heat transfer in Watts per square meter.
+The diagram updates automatically every time the setting are changed.</p>
+
+<p>The model consists of three equations (conservation of energy in each layer) in three 
+unknowns (the three temperatures). You can read more about the underlying physics of this simple energy balance model by viewing the &ldquo;Physics&rdquo; tab to the right of this one.</p>
+
+<p>The program that does the calculation is very simple, and the code that controls this website is surprisingly simple too! It is all written in the programming language <a href="http://www.r-project.org">R</a>. You can read all about it on the &ldquo;Website Code&rdquo; tab to the right. </p>
+
+</body>
+
+</html>
+
