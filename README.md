@@ -77,6 +77,15 @@ The `original-R/rsconnect/` metadata is retained as historical provenance for
 the earlier shinyapps.io deployment. It does not indicate that the corrected
 local baseline has been redeployed.
 
-## License
+## Licensing
 
-No license has been selected yet.
+This repository uses separate licenses for software and educational content:
+
+- Original source code is licensed under the
+  [BSD 3-Clause License](LICENSE).
+- Original educational prose, exercises, equations, diagrams, figures, and
+  other teaching materials are licensed under the
+  [Creative Commons Attribution-ShareAlike 4.0 International License](LICENSE-CONTENT).
+
+Third-party components retain their own licenses. See [NOTICE.md](NOTICE.md)
+for the complete scope and suggested attribution.
