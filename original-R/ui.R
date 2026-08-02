@@ -22,7 +22,7 @@ shinyUI(pageWithSidebar(
     wellPanel(
       h4('Lower Atmosphere'),
       sliderInput("H2", "Convective Heat Flux from Lower to Upper Atmosphere (W/m2)", 
-                  min = 0, max = 200, value = 0, step=10),
+                  min = 0, max = 0, value = 0, step=1),
       sliderInput("eps1", "Emissivity of Lower Atmosphere", 
                   min = 0.01, max = 1, value = 0.5, step= 0.01)
 
@@ -31,7 +31,7 @@ shinyUI(pageWithSidebar(
     wellPanel(
       h4('Surface'),
       sliderInput("H1", "Convective Heat Flux from Surface to Lower Atmosphere (W/m2)", 
-                  min = 0, max = 200, value = 0, step=10),
+                  min = 0, max = 239.4, value = 0, step=1),
       sliderInput("albedo", "Planetary Albedo", 
                   min = 0.05, max = 0.9, value = 0.3, step=0.01)
     ),

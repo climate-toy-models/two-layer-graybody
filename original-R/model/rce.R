@@ -11,6 +11,22 @@ rce = function (solar=1367., albedo=0.3, eps1=0.5, eps2=0.5, Hs=50., HL=50.){
   
   # Post-albedo solar power to heat the surface
   S <- solar/4*(1-albedo)
+
+  if (any(!is.finite(c(solar, albedo, eps1, eps2, Hs, HL)))) {
+    stop("All model inputs must be finite numbers.")
+  }
+  if (solar <= 0 || albedo < 0 || albedo >= 1) {
+    stop("Solar constant and albedo do not produce a physical solar input.")
+  }
+  if (eps1 <= 0 || eps1 > 1 || eps2 <= 0 || eps2 > 1) {
+    stop("Atmospheric emissivities must be greater than 0 and no more than 1.")
+  }
+  if (Hs < 0 || Hs > S) {
+    stop("Surface convective flux must be between 0 and absorbed solar radiation.")
+  }
+  if (HL < 0 || HL > Hs) {
+    stop("Lower-atmosphere convective flux must be between 0 and the surface convective flux.")
+  }
   
   # transfer matrix contains the energy budget coefficients for sfc and each layer
   transfer <- matrix(c(-1. , eps1, (1.-eps1)*eps2, 
@@ -24,6 +40,10 @@ rce = function (solar=1367., albedo=0.3, eps1=0.5, eps2=0.5, Hs=50., HL=50.){
 
   # Solve planetary energy budget
   temps4 <- solve(transfer, rhs)  # invert matrix A and multiply by vector from right-hand-side
+
+  if (any(!is.finite(temps4)) || any(temps4 <= 0)) {
+    stop("The selected inputs do not produce finite, positive equilibrium temperatures.")
+  }
   
   # Extract temperatures by taking fourth root of each element of solution vector 
   Ts <- temps4[1]^.25     

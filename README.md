@@ -9,27 +9,41 @@ heat fluxes.
 
 - `original-R/` contains the corrected R/Shiny implementation and its teaching
   documents. It is the authoritative scientific baseline for future ports.
-- `python-shiny/` will contain the future Python/Shiny implementation.
+- `python-shiny/` contains the interactive Python/Shiny implementation and its
+  framework-independent numerical and plotting modules.
 
 The Python version should be checked numerically against the corrected R model
 before changes in presentation or behavior are introduced.
 
-## Test the Python numerical model
+## Run the Python/Shiny model
 
-The first part of the Python port is the framework-independent calculation in
-`python-shiny/model/rce.py`. From the repository root, run its parity tests with:
+Create a virtual environment, install the dependencies, and start the app from
+the repository root:
 
 ```bash
-python3 -m unittest discover -s python-shiny/tests -v
+python3 -m venv .venv
+.venv/bin/python -m pip install -r python-shiny/requirements.txt
+.venv/bin/shiny run python-shiny/app.py
 ```
 
-The numerical model requires NumPy. The tests use Python's standard-library
-`unittest` module and do not require a separate testing package.
+Shiny prints the local URL for the application. The default is
+`http://127.0.0.1:8000`.
 
-Install the numerical dependency with:
+## Test the Python implementation
+
+The tests cover numerical parity with the corrected R model, physical input
+limits, and both Matplotlib views:
 
 ```bash
-python3 -m pip install -r python-shiny/requirements.txt
+MPLBACKEND=Agg .venv/bin/python -m unittest discover -s python-shiny/tests -v
+```
+
+If Matplotlib cannot write to its normal cache location, point it at a temporary
+directory:
+
+```bash
+MPLCONFIGDIR=/tmp/matplotlib-cache MPLBACKEND=Agg \
+  .venv/bin/python -m unittest discover -s python-shiny/tests -v
 ```
 
 ## Run the R/Shiny model
@@ -51,9 +65,11 @@ calculation is implemented in `original-R/model/rce.R`.
 Atmospheric emissivity controls have a minimum value of 0.01 because a fully
 transparent layer has no radiatively determined temperature and makes the
 three-temperature matrix singular. Some combinations of prescribed convective
-fluxes and radiative inputs may still be physically infeasible; a future port
-should report those combinations clearly rather than displaying invalid
-temperatures.
+fluxes and radiative inputs are physically infeasible. The interactive controls
+therefore enforce the sequential energy-flow limits
+`0 <= lower flux <= surface flux <= absorbed solar radiation`; both numerical
+implementations validate the same limits rather than displaying invalid
+temperatures or radiation fluxes.
 
 ## Deployment history
 

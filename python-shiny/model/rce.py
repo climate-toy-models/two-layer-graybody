@@ -251,3 +251,16 @@ def _validate_inputs(
     ):
         if convective_flux < 0.0:
             raise ValueError(f"{name} must not be negative.")
+
+    absorbed_solar_radiation = (
+        solar_constant / 4.0 * (1.0 - planetary_albedo)
+    )
+    if surface_convective_flux > absorbed_solar_radiation:
+        raise ValueError(
+            "surface_convective_flux must not exceed absorbed solar radiation."
+        )
+    if lower_atmosphere_convective_flux > surface_convective_flux:
+        raise ValueError(
+            "lower_atmosphere_convective_flux must not exceed "
+            "surface_convective_flux."
+        )
